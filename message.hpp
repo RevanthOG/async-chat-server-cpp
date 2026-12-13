@@ -19,7 +19,7 @@ class Message {
         Message(std::string message){
             bodyLength_ = getNewBodyLength(message.size());
             encodeHeader();
-            std::memcpy(data + header, message.c_str(), bodyLength_)
+            std::memcpy(data + header, message.c_str(), bodyLength_);
         };
 
         void printMessage(){
@@ -56,7 +56,7 @@ class Message {
             char new_header[header+1] = "";
             strncpy(new_header, data, header);
             new_header[header] = '\0';
-            int headerValue - atoi(new_header);
+            int headerValue = atoi(new_header);
             if(headerValue > maxBytes){
                 bodyLength_ = 0;
                 return false;
@@ -72,7 +72,7 @@ class Message {
         private:
             char data[header+maxBytes];
             size_t bodyLength_;
-}
+};
 
 #endif
 
