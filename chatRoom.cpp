@@ -101,7 +101,7 @@ void accept_connection(boost::asio::io_context &io, char *port, tcp::acceptor &a
 int main(int argc, char *argv[]){
     try{
         if(argc < 2){
-            std::cerr << "Usage: server [<port> ...]\n";
+            std::cerr << "Usage: chatApp <port>\n";
             return 1;
         }
         Room room;

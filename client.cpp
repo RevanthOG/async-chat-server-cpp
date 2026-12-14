@@ -1,5 +1,6 @@
 #include "message.hpp"
 #include <iostream>
+#include <thread>
 #include <boost/asio.hpp>
 
 using boost::asio::ip::tcp;
@@ -20,8 +21,8 @@ void async_read(tcp::socket &socket){
 }
 
 int main(int argc, char* argv[]){
-    if(argc < 2){
-        std::cerr << "Provide port too as second argument" << std::endl;
+    if(argc < 3){
+        std::cerr << "Usage : clientApp <host> <port>" << std::endl;
         return 1;
     }
 
@@ -29,7 +30,16 @@ int main(int argc, char* argv[]){
     tcp::socket socket(io_context);
     tcp::resolver resolver(io_context);
     
-    boost::asio::connect(socket, resolver.resolve("127.0.0.1", argv[1]));
+    try
+    {
+        boost::asio::connect(socket, resolver.resolve(argv[1], argv[2]));
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << "Could not connect to " << argv[1] << ":" << argv[2] << "( " << e.what() << " )" << std::endl;
+        return 1; 
+    }
+    
 
     async_read(socket);
 
