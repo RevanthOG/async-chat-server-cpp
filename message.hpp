@@ -48,7 +48,7 @@ class Message {
 
         void encodeHeader(){
             char new_header[header+1] = "";
-            sprintf(new_header, "4%d", static_cast<int>(bodyLength_));
+            sprintf(new_header, "%4d", static_cast<int>(bodyLength_));
             memcpy(data, new_header, header);
         }
 
