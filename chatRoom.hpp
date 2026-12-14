@@ -46,12 +46,16 @@ class Session : public Participant, public std::enable_shared_from_this<Session>
         void write(Message &message);
         void async_read();
         void async_write(std::string messageBody, size_t messageLength);
+        void disconnect();
 
     public:
         tcp::socket clientSocket;
         boost::asio::streambuf buffer;
         Room &room;
         std::deque<Message> messageQueue;
+
+    private:
+        bool closed = false;
 
 };
 

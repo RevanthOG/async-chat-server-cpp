@@ -36,12 +36,12 @@
                 deliver(message);
                 async_read();
             }else{
-                room.leave(shared_from_this());
                 if(ec == boost::asio::error::eof) {
                     std::cout << "Connection closed by peer" << std::endl;
                 }else{
                     std::cout << "Read error: " << ec.message() << std::endl;
                 }
+                disconnect();
             }
         }
     );
@@ -49,11 +49,11 @@
 
 
 void Session::async_write(std::string messageBody, size_t messageLength) {
-    auto write_handler = [&](boost::system::error_code ec , std::size_t bytes_transferred) {
-        if(!ec){
-            std::cout << "Data is written to the socket: " << std::endl;
-        }else{
+    auto self(shared_from_this());
+    auto write_handler =[this, self](boost::system::error_code ec , std::size_t bytes_transferred) {
+        if(ec){
             std::cerr << "Write error: " << ec.message() << std::endl;
+            disconnect();
         }
     };
     boost::asio::async_write(clientSocket, boost::asio::buffer(messageBody, messageLength), write_handler);
@@ -96,6 +96,16 @@ void accept_connection(boost::asio::io_context &io, char *port, tcp::acceptor &a
         }
         accept_connection(io, port, acceptor, room, endpoint);
     });
+}
+
+void Session::disconnect() {
+    if(closed) return;
+    closed = true;
+    room.leave(shared_from_this());
+    boost::system::error_code ignored;
+    clientSocket.shutdown(tcp::socket::shutdown_both, ignored);
+    clientSocket.close(ignored);
+    std::cout << "Client disconnected" << std::endl;
 }
 
 int main(int argc, char *argv[]){
