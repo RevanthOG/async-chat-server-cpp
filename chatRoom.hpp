@@ -1,3 +1,6 @@
+#ifndef CHATROOM_HPP
+#define CHATROOM_HPP127
+
 #include <iostream>
 #include "message.hpp"
 #include <set>
@@ -7,8 +10,7 @@
 #include <boost/asio.hpp>
 #include <deque>
 
-#ifndef CHATROOM_HPP
-#define CHATROOM_HPP
+
 
 using boost::asio::ip::tcp;
 
